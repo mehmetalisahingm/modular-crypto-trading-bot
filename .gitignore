@@ -1,0 +1,12 @@
+.env
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.log
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+backtest_results/
+dist/
+build/

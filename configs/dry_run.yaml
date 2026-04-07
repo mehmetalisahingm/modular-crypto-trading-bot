@@ -1,0 +1,64 @@
+mode: dry_run
+database_url: sqlite:///./trading_bot.db
+live_trading_enabled: false
+
+exchange:
+  name: mock
+  sandbox: true
+  market_data_csv: data/sample_btcusdt_1h.csv
+
+runtime:
+  symbols:
+    - BTC/USDT
+  timeframe: 1h
+  lookback_bars: 80
+  poll_interval_sec: 2
+  cooldown_minutes: 30
+  duplicate_signal_window_sec: 60
+  max_trades_per_day: 8
+  max_position_notional: 2500
+
+portfolio:
+  starting_cash: 10000
+  base_currency: USDT
+  fee_rate: 0.001
+  slippage_bps: 5
+  allow_short: false
+
+logging:
+  level: INFO
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+strategies:
+  - plugin: ema_crossover
+    enabled: true
+    parameters:
+      fast_period: 2
+      slow_period: 4
+      signal_confidence: 0.78
+
+risk_modules:
+  - plugin: fixed_fractional
+    enabled: true
+    parameters:
+      risk_pct: 0.01
+      min_notional: 100
+  - plugin: max_concurrent_positions
+    enabled: true
+    parameters:
+      max_positions: 1
+  - plugin: max_daily_loss
+    enabled: true
+    parameters:
+      max_daily_loss_pct: 0.03
+
+backtest:
+  csv_path: data/sample_btcusdt_1h.csv
+  starting_balance: 10000
+  fee_rate: 0.001
+  slippage_bps: 5
+  symbol: BTC/USDT
+  timeframe: 1h
